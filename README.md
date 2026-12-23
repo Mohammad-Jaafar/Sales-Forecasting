@@ -31,7 +31,7 @@ The goal of this project is to:
 
 -   Complete data preprocessing pipeline
 -   Advanced **lag** and **rolling window** feature engineering
--   Time-aware train/test split (no data leakage)
+-   80/20 train/test split on data ordered by store, department, and date
 -   Training and evaluating Random Forest and XGBoost
 -   Generating final predictions for submission
 -   Visualization of predicted vs actual sales
@@ -53,7 +53,7 @@ The goal of this project is to:
 
     Walmart-Sales-Forecasting/
     │
-    ├── Walmart_Forecasting.ipynb
+    ├── Walmart_Forecasting_Notebook.ipynb
     ├── walmart-sales-forecast-dataset/
        ├── train.csv
        ├── test.csv
@@ -121,9 +121,14 @@ The plot illustrates the relationship between the actual weekly sales values and
 We can observe that the predicted curve follows the overall trend of the actual sales, indicating that the feature engineering steps (such as lag variables and rolling averages) successfully captured seasonal patterns and temporal dependencies across stores and departments.
 
 The Random Forest model demonstrates solid performance with an RMSE of **2944.71**, meaning it can approximate weekly sales with reasonable accuracy while still showing some deviation during sudden spikes or holiday-driven increases in demand.
-On the other hand, the XGBoost model typically performs better in complex nonlinear relationships and often produces lower errors, as reflected during model evaluation in the notebook. However, the final RMSE varies depending on the hyperparameters and training process.
+XGBoost has a slightly higher error (RMSE **2985.01**), so Random Forest is the better model with these settings.
 
-Overall, the results show that both models are capable of recognizing sales patterns, with XGBoost generally offering more precise forecasts, while Random Forest provides a more stable baseline. The comparison highlights the importance of feature engineering and time-aware splitting when working with retail forecasting tasks.
+### Limitations
+
+-   The split separates stores, not time periods. Training and test rows cover the same weeks (2011-11-11 to 2012-10-26), so these scores do not measure how well the models forecast future weeks.
+-   Dropping rows with missing values also removes every row with an empty `MarkDown` column. About 95,000 of the 421,570 training rows remain.
+
+A split by date is needed to measure real forecasting accuracy.
 
 ------------------------------------------------------------------------
 
